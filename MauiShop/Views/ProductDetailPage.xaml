@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiShop.Views.ProductDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:MauiShop.ViewModels"
+    x:DataType="vm:ProductDetailViewModel">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            Command="{Binding ToggleFavoriteCommand}"
+            Text="♡" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Scrollable content -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Loading -->
+                <ActivityIndicator
+                    HorizontalOptions="Center"
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    Margin="0,60,0,0"
+                    Color="{StaticResource Primary}" />
+
+                <!-- Product Content -->
+                <VerticalStackLayout IsVisible="{Binding IsNotBusy}" Spacing="0">
+
+                    <!-- Image Hero -->
+                    <Frame
+                        Margin="16,16,16,0"
+                        BackgroundColor="{StaticResource PrimaryLight}"
+                        BorderColor="Transparent"
+                        CornerRadius="24"
+                        HasShadow="False"
+                        HeightRequest="280"
+                        Padding="0">
+                        <Grid>
+                            <Label
+                                FontSize="100"
+                                HorizontalOptions="Center"
+                                Text="📦"
+                                VerticalOptions="Center" />
+
+                            <!-- Discount Badge -->
+                            <Frame
+                                BackgroundColor="{StaticResource Accent}"
+                                BorderColor="Transparent"
+                                CornerRadius="10"
+                                HasShadow="False"
+                                HorizontalOptions="Start"
+                                IsVisible="{Binding Product.HasDiscount}"
+                                Margin="16"
+                                Padding="10,5"
+                                VerticalOptions="Start">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="13"
+                                    Text="{Binding Product.DiscountPercent, StringFormat='-{0}%'}"
+                                    TextColor="White" />
+                            </Frame>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Info Section -->
+                    <VerticalStackLayout Padding="20,20,20,0" Spacing="16">
+
+                        <!-- Brand + Rating -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Frame
+                                Grid.Column="0"
+                                Style="{StaticResource BadgeBorder}"
+                                HorizontalOptions="Start">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    Text="{Binding Product.Brand}"
+                                    TextColor="{StaticResource Primary}" />
+                            </Frame>
+
+                            <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Label FontSize="14" Text="⭐" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="{Binding Product.RatingFormatted}"
+                                    TextColor="{StaticResource TextPrimary}" />
+                                <Label
+                                    FontSize="12"
+                                    Text="{Binding Product.ReviewCount, StringFormat='({0})'}"
+                                    TextColor="{StaticResource TextMuted}" />
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <!-- Name -->
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="24"
+                            Text="{Binding Product.Name}"
+                            TextColor="{StaticResource TextPrimary}" />
+
+                        <!-- Price -->
+                        <HorizontalStackLayout Spacing="12">
+                            <Label
+                                Style="{StaticResource PriceLabel}"
+                                FontSize="26"
+                                Text="{Binding Product.PriceFormatted}" />
+                            <Label
+                                FontSize="18"
+                                IsVisible="{Binding Product.HasDiscount}"
+                                Text="{Binding Product.OldPriceFormatted}"
+                                TextColor="{StaticResource TextMuted}"
+                                TextDecorations="Strikethrough"
+                                VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <!-- Divider -->
+                        <BoxView Color="{StaticResource Border}" HeightRequest="1" />
+
+                        <!-- Description -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                Text="Описание"
+                                TextColor="{StaticResource TextPrimary}" />
+                            <Label
+                                Style="{StaticResource BodyText}"
+                                FontSize="15"
+                                Text="{Binding Product.Description}" />
+                        </VerticalStackLayout>
+
+                        <!-- Tags -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                Text="Теги"
+                                TextColor="{StaticResource TextPrimary}" />
+                            <FlexLayout
+                                BindableLayout.ItemsSource="{Binding Product.Tags}"
+                                Wrap="Wrap"
+                                Direction="Row"
+                                JustifyContent="Start">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Frame
+                                            Margin="0,0,8,8"
+                                            BackgroundColor="{StaticResource SurfaceVariant}"
+                                            BorderColor="Transparent"
+                                            CornerRadius="20"
+                                            HasShadow="False"
+                                            Padding="12,6">
+                                            <Label
+                                                FontSize="12"
+                                                Text="{Binding .}"
+                                                TextColor="{StaticResource TextSecondary}" />
+                                        </Frame>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+                        </VerticalStackLayout>
+
+                        <!-- Availability -->
+                        <Frame
+                            BackgroundColor="{StaticResource SurfaceVariant}"
+                            BorderColor="Transparent"
+                            CornerRadius="12"
+                            HasShadow="False"
+                            Padding="16">
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Label Grid.Column="0" FontSize="20" Text="✅" VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="14"
+                                        Text="В наличии"
+                                        TextColor="{StaticResource TextPrimary}" />
+                                    <Label
+                                        FontSize="12"
+                                        Text="Доставка 1-3 дня"
+                                        TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+
+                        <!-- Bottom padding for FAB -->
+                        <BoxView HeightRequest="20" />
+
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Sticky Add to Cart Button -->
+        <Frame
+            Grid.Row="1"
+            BackgroundColor="{StaticResource Surface}"
+            BorderColor="{StaticResource Border}"
+            CornerRadius="0"
+            HasShadow="True"
+            Padding="20,12,20,28">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                    <Label
+                        FontSize="12"
+                        Text="Итого"
+                        TextColor="{StaticResource TextMuted}" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="{Binding Product.PriceFormatted}"
+                        TextColor="{StaticResource TextPrimary}" />
+                </VerticalStackLayout>
+
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding AddToCartCommand}"
+                    CornerRadius="14"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    HeightRequest="52"
+                    Padding="24,0"
+                    Text="{Binding IsAddedToCart, Converter={x:StaticResource BoolToAddedConverter}}"
+                    BackgroundColor="{Binding IsAddedToCart, Converter={x:StaticResource BoolToColorConverter}}"
+                    TextColor="White" />
+            </Grid>
+        </Frame>
+    </Grid>
+</ContentPage>

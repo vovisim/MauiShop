@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiShop.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:MauiShop.Views">
+
+    <Shell.Resources>
+        <Style TargetType="TabBar">
+            <Setter Property="Shell.TabBarBackgroundColor" Value="White" />
+        </Style>
+    </Shell.Resources>
+
+    <TabBar>
+        <Tab Title="Магазин" Icon="icon_shop.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:CatalogPage}"
+                Route="CatalogPage" />
+        </Tab>
+
+        <Tab Title="Товар" Icon="icon_product.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:ProductDetailPage}"
+                Route="ProductDetailPage" />
+        </Tab>
+
+        <Tab Title="Корзина" Icon="icon_cart.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:CartPage}"
+                Route="CartPage" />
+        </Tab>
+
+        <Tab Title="Задание 1" Icon="icon_calc.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:NumberReversePage}"
+                Route="NumberReversePage" />
+        </Tab>
+
+        <Tab Title="Профиль" Icon="icon_profile.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:ProfilePage}"
+                Route="ProfilePage" />
+        </Tab>
+    </TabBar>
+</Shell>

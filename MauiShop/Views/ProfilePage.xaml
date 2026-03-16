@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiShop.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="0">
+
+            <!-- Header -->
+            <Label
+                Margin="0,16,0,24"
+                Style="{StaticResource PageTitle}"
+                Text="Профиль" />
+
+            <!-- Avatar -->
+            <Frame
+                HorizontalOptions="Center"
+                Margin="0,0,0,16"
+                BackgroundColor="{StaticResource PrimaryLight}"
+                BorderColor="Transparent"
+                CornerRadius="50"
+                HasShadow="False"
+                HeightRequest="100"
+                Padding="0"
+                WidthRequest="100">
+                <Label
+                    FontSize="48"
+                    HorizontalOptions="Center"
+                    Text="👤"
+                    VerticalOptions="Center" />
+            </Frame>
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="22"
+                HorizontalOptions="Center"
+                Margin="0,0,0,4"
+                Text="Иван Иванов"
+                TextColor="{StaticResource TextPrimary}" />
+
+            <Label
+                FontSize="14"
+                HorizontalOptions="Center"
+                Margin="0,0,0,32"
+                Text="ivan@example.com"
+                TextColor="{StaticResource TextMuted}" />
+
+            <!-- Stats -->
+            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,24">
+                <Grid ColumnDefinitions="*,Auto,*,Auto,*">
+                    <BoxView Grid.Column="1" BackgroundColor="{StaticResource Border}" WidthRequest="1" />
+                    <BoxView Grid.Column="3" BackgroundColor="{StaticResource Border}" WidthRequest="1" />
+
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="4">
+                        <Label FontAttributes="Bold" FontSize="22" HorizontalOptions="Center"
+                               Text="12" TextColor="{StaticResource Primary}" />
+                        <Label FontSize="12" HorizontalOptions="Center"
+                               Text="Заказов" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="4">
+                        <Label FontAttributes="Bold" FontSize="22" HorizontalOptions="Center"
+                               Text="5" TextColor="{StaticResource Primary}" />
+                        <Label FontSize="12" HorizontalOptions="Center"
+                               Text="Избранных" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="4">
+                        <Label FontAttributes="Bold" FontSize="22" HorizontalOptions="Center"
+                               Text="3" TextColor="{StaticResource Primary}" />
+                        <Label FontSize="12" HorizontalOptions="Center"
+                               Text="Отзывов" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Menu Items -->
+            <Label Margin="0,0,0,12" Style="{StaticResource SectionTitle}" Text="Настройки" />
+
+            <Frame Style="{StaticResource CardFrame}" Padding="0">
+                <VerticalStackLayout>
+                    <Grid x:Name="OrdersItem" Padding="16,14" ColumnDefinitions="Auto,*,Auto">
+                        <Label Grid.Column="0" FontSize="20" Text="📦" VerticalOptions="Center" />
+                        <Label Grid.Column="1" FontAttributes="Bold" FontSize="15" Margin="12,0,0,0"
+                               Text="Мои заказы" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" FontSize="18" Text="›"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" Margin="16,0" />
+
+                    <Grid Padding="16,14" ColumnDefinitions="Auto,*,Auto">
+                        <Label Grid.Column="0" FontSize="20" Text="❤️" VerticalOptions="Center" />
+                        <Label Grid.Column="1" FontAttributes="Bold" FontSize="15" Margin="12,0,0,0"
+                               Text="Избранное" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" FontSize="18" Text="›"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" Margin="16,0" />
+
+                    <Grid Padding="16,14" ColumnDefinitions="Auto,*,Auto">
+                        <Label Grid.Column="0" FontSize="20" Text="📍" VerticalOptions="Center" />
+                        <Label Grid.Column="1" FontAttributes="Bold" FontSize="15" Margin="12,0,0,0"
+                               Text="Адреса доставки" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" FontSize="18" Text="›"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" Margin="16,0" />
+
+                    <Grid Padding="16,14" ColumnDefinitions="Auto,*,Auto">
+                        <Label Grid.Column="0" FontSize="20" Text="💳" VerticalOptions="Center" />
+                        <Label Grid.Column="1" FontAttributes="Bold" FontSize="15" Margin="12,0,0,0"
+                               Text="Способы оплаты" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" FontSize="18" Text="›"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" Margin="16,0" />
+
+                    <Grid Padding="16,14" ColumnDefinitions="Auto,*,Auto">
+                        <Label Grid.Column="0" FontSize="20" Text="⚙️" VerticalOptions="Center" />
+                        <Label Grid.Column="1" FontAttributes="Bold" FontSize="15" Margin="12,0,0,0"
+                               Text="Настройки" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" FontSize="18" Text="›"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Logout -->
+            <Button
+                Margin="0,24,0,0"
+                BackgroundColor="{StaticResource AccentLight}"
+                CornerRadius="12"
+                FontAttributes="Bold"
+                FontSize="15"
+                HeightRequest="50"
+                Text="Выйти из аккаунта"
+                TextColor="{StaticResource Accent}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

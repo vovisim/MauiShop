@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiShop.Views.NumberReversePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:MauiShop.ViewModels"
+    x:DataType="vm:NumberReverseViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="0">
+
+            <!-- Header -->
+            <Label
+                Margin="0,16,0,4"
+                Style="{StaticResource PageTitle}"
+                Text="Задание №1" />
+            <Label
+                Margin="0,0,0,32"
+                Style="{StaticResource BodyText}"
+                Text="Введите число — получите его в обратном порядке" />
+
+            <!-- Card -->
+            <Frame Style="{StaticResource CardFrame}" Padding="24">
+                <VerticalStackLayout Spacing="20">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="ВВЕДИТЕ ЧИСЛО"
+                            TextColor="{StaticResource TextMuted}"
+                            CharacterSpacing="1" />
+
+                        <Frame
+                            Padding="16,0"
+                            BackgroundColor="{StaticResource SurfaceVariant}"
+                            BorderColor="Transparent"
+                            CornerRadius="12"
+                            HasShadow="False"
+                            HeightRequest="54">
+                            <Entry
+                                FontSize="18"
+                                Keyboard="Numeric"
+                                Placeholder="Например: 12345"
+                                PlaceholderColor="{StaticResource TextMuted}"
+                                ReturnCommand="{Binding ReverseCommand}"
+                                Text="{Binding InputNumber}"
+                                TextColor="{StaticResource TextPrimary}"
+                                VerticalOptions="Center" />
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,12,*" ColumnSpacing="0">
+                        <Button
+                            Grid.Column="0"
+                            Command="{Binding ReverseCommand}"
+                            Style="{StaticResource PrimaryButton}"
+                            Text="Развернуть" />
+                        <Button
+                            Grid.Column="2"
+                            Command="{Binding ClearCommand}"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="Очистить" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Result -->
+            <Frame
+                Margin="0,20,0,0"
+                Style="{StaticResource CardFrame}"
+                BackgroundColor="{StaticResource PrimaryLight}"
+                BorderColor="Transparent"
+                IsVisible="{Binding HasResult}">
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        Text="РЕЗУЛЬТАТ"
+                        TextColor="{StaticResource Primary}"
+                        CharacterSpacing="1" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="36"
+                        HorizontalOptions="Center"
+                        Text="{Binding ReversedNumber}"
+                        TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Algorithm explanation -->
+            <Frame Margin="0,20,0,0" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        Text="Алгоритм"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Style="{StaticResource BodyText}" Text="1. Берём остаток от деления на 10 (последняя цифра)" />
+                        <Label Style="{StaticResource BodyText}" Text="2. Добавляем цифру к результату: result = result × 10 + digit" />
+                        <Label Style="{StaticResource BodyText}" Text="3. Делим число на 10 (убираем последнюю цифру)" />
+                        <Label Style="{StaticResource BodyText}" Text="4. Повторяем, пока число > 0" />
+                    </VerticalStackLayout>
+
+                    <BoxView
+                        HeightRequest="1"
+                        Color="{StaticResource Border}" />
+
+                    <Frame
+                        BackgroundColor="#1A1B2E"
+                        BorderColor="Transparent"
+                        CornerRadius="8"
+                        HasShadow="False"
+                        Padding="16">
+                        <Label
+                            FontFamily="OpenSansRegular"
+                            FontSize="13"
+                            Text="long result = 0;&#10;while (n > 0) {&#10;    result = result * 10 + n % 10;&#10;    n /= 10;&#10;}"
+                            TextColor="#43D9AD" />
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

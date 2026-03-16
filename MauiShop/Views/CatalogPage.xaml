@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiShop.Views.CatalogPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:MauiShop.Models"
+    xmlns:vm="clr-namespace:MauiShop.ViewModels"
+    x:DataType="vm:CatalogViewModel">
+
+    <RefreshView Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+        <ScrollView>
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Top Bar -->
+                <Grid
+                    Padding="24,16,24,12"
+                    BackgroundColor="{StaticResource Surface}"
+                    ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label
+                            FontSize="13"
+                            Text="Добро пожаловать 👋"
+                            TextColor="{StaticResource TextMuted}" />
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="22"
+                            Text="MauiShop"
+                            TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+
+                    <Frame
+                        Grid.Column="1"
+                        BackgroundColor="{StaticResource PrimaryLight}"
+                        HeightRequest="44"
+                        Padding="12,0"
+                        WidthRequest="60"
+                        VerticalOptions="Center">
+                        <Grid>
+                            <Label
+                                FontSize="22"
+                                HorizontalOptions="Center"
+                                Text="🛒"
+                                VerticalOptions="Center" />
+                            <Frame
+                                BackgroundColor="{StaticResource Accent}"
+                                HeightRequest="16"
+                                HorizontalOptions="End"
+                                IsVisible="{Binding CartCount, Converter={x:StaticResource IntToBoolConverter}}"
+                                Padding="0"
+                                VerticalOptions="Start"
+                                WidthRequest="16">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="10"
+                                    HorizontalOptions="Center"
+                                    Text="{Binding CartCount}"
+                                    TextColor="White"
+                                    VerticalOptions="Center" />
+                            </Frame>
+                        </Grid>
+                    </Frame>
+                </Grid>
+
+                <!-- Search Bar -->
+                <Frame
+                    Margin="24,0,24,16"
+                    Padding="16,0"
+                    BackgroundColor="{StaticResource SurfaceVariant}"
+                    HeightRequest="50"
+                    >
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label
+                            Grid.Column="0"
+                            FontSize="18"
+                            Text="🔍"
+                            VerticalOptions="Center" />
+                        <Entry
+                            Grid.Column="1"
+                            Margin="8,0,0,0"
+                            Placeholder="Поиск товаров..."
+                            ReturnCommand="{Binding SearchCommand}"
+                            Style="{StaticResource SearchEntry}"
+                            Text="{Binding SearchQuery}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </Frame>
+
+                <!-- Categories -->
+                <Label
+                    Margin="24,0,24,12"
+                    Style="{StaticResource SectionTitle}"
+                    Text="Категории" />
+
+                <CollectionView
+                    Margin="0,0,0,20"
+                    HeightRequest="90"
+                    HorizontalScrollBarVisibility="Never"
+                    ItemsSource="{Binding Categories}"
+                    SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout ItemSpacing="12" Orientation="Horizontal" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.Header>
+                        <BoxView WidthRequest="24" />
+                    </CollectionView.Header>
+                    <CollectionView.Footer>
+                        <BoxView WidthRequest="24" />
+                    </CollectionView.Footer>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Category">
+                            <Frame
+                                BackgroundColor="{StaticResource Surface}"
+                                HeightRequest="80"
+                                Padding="0"
+                          
+                                WidthRequest="80">
+                            
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CatalogViewModel}}, Path=SelectCategoryCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Frame.GestureRecognizers>
+                                <VerticalStackLayout HorizontalOptions="Center" Spacing="4" VerticalOptions="Center">
+                                    <Label
+                                        FontSize="28"
+                                        HorizontalOptions="Center"
+                                        Text="{Binding Icon}" />
+                                    <Label
+                                        FontSize="11"
+                                        HorizontalOptions="Center"
+                                        Text="{Binding Name}"
+                                        TextColor="{StaticResource TextSecondary}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Featured -->
+                <Label
+                    Margin="24,0,24,12"
+                    Style="{StaticResource SectionTitle}"
+                    Text="⭐ Лучшие товары" />
+
+                <CollectionView
+                    Margin="0,0,0,24"
+                    HeightRequest="220"
+                    HorizontalScrollBarVisibility="Never"
+                    ItemsSource="{Binding FeaturedProducts}"
+                    SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout ItemSpacing="16" Orientation="Horizontal" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.Header>
+                        <BoxView WidthRequest="24" />
+                    </CollectionView.Header>
+                    <CollectionView.Footer>
+                        <BoxView WidthRequest="24" />
+                    </CollectionView.Footer>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Product">
+                            <Frame
+                                BackgroundColor="{StaticResource Surface}"
+                                Padding="0"
+                                WidthRequest="160">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CatalogViewModel}}, Path=OpenProductCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Frame.GestureRecognizers>
+                                <Grid RowDefinitions="130,*">
+                                    <Frame
+                                        Grid.Row="0"
+                                        BackgroundColor="{StaticResource PrimaryLight}"
+                                        Padding="0"
+                                        >
+                                        <Label
+                                            FontSize="54"
+                                            HorizontalOptions="Center"
+                                            Text="📦"
+                                            VerticalOptions="Center" />
+                                    </Frame>
+                                    <VerticalStackLayout Grid.Row="1" Padding="12,8" Spacing="4">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="13"
+                                            LineBreakMode="TailTruncation"
+                                            Text="{Binding Name}"
+                                            TextColor="{StaticResource TextPrimary}" />
+                                        <Label
+                                            Style="{StaticResource PriceLabel}"
+                                            FontSize="15"
+                                            Text="{Binding PriceFormatted}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- All Products -->
+                <Label
+                    Margin="24,0,24,12"
+                    Style="{StaticResource SectionTitle}"
+                    Text="Все товары" />
+
+                <CollectionView
+                    Margin="16,0,16,24"
+                    ItemsSource="{Binding Products}"
+                    SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout
+                            HorizontalItemSpacing="12"
+                            Orientation="Vertical"
+                            Span="2"
+                            VerticalItemSpacing="12" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Product">
+                            <Frame
+                                BackgroundColor="{StaticResource Surface}"
+                                Padding="0"
+                                >
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CatalogViewModel}}, Path=OpenProductCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Frame.GestureRecognizers>
+                                <Grid RowDefinitions="130,Auto">
+
+                                    <!-- Product Image Area -->
+                                    <Frame
+                                        Grid.Row="0"
+                                        BackgroundColor="{StaticResource PrimaryLight}"
+                                        Padding="0"
+                                    >
+                                        <Grid>
+                                            <Label
+                                            FontSize="50"
+                                            HorizontalOptions="Center"
+                                            Text="📦"
+                                            VerticalOptions="Center" />
+                                            <Frame
+                                            BackgroundColor="{StaticResource Accent}"
+                                            HorizontalOptions="End"
+                                            IsVisible="{Binding HasDiscount}"
+                                            Margin="0,8,8,0"
+                                            Padding="6,3"
+                                
+                                            VerticalOptions="Start">
+                                            
+                                                <Label
+                                                FontAttributes="Bold"
+                                                FontSize="11"
+                                                Text="{Binding DiscountPercent, StringFormat='-{0}%'}"
+                                                TextColor="White" />
+                                            </Frame>
+                                        </Grid>
+                                    </Frame>
+
+                                    <!-- Product Info -->
+                                    <VerticalStackLayout Grid.Row="1" Padding="10,8,10,10" Spacing="4">
+                                        <Label
+                                            FontSize="11"
+                                            Text="{Binding Brand}"
+                                            TextColor="{StaticResource TextMuted}" />
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="13"
+                                            LineBreakMode="TailTruncation"
+                                            MaxLines="2"
+                                            Text="{Binding Name}"
+                                            TextColor="{StaticResource TextPrimary}" />
+                                        <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                                            <Label
+                                                Grid.Column="0"
+                                                FontAttributes="Bold"
+                                                FontSize="15"
+                                                Text="{Binding PriceFormatted}"
+                                                TextColor="{StaticResource Primary}"
+                                                VerticalOptions="Center" />
+                                            <Frame
+                                                Grid.Column="1"
+                                                BackgroundColor="{StaticResource PrimaryLight}"
+                                                HeightRequest="32"
+                                                Padding="0"
+                                                WidthRequest="32">
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CatalogViewModel}}, Path=AddToCartCommand}"
+                                                        CommandParameter="{Binding .}" />
+                                                </Frame.GestureRecognizers>
+                                                <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="16"
+                                                    HorizontalOptions="Center"
+                                                    Text="+"
+                                                    TextColor="{StaticResource Primary}"
+                                                    VerticalOptions="Center" />
+                                            </Frame>
+                                        </Grid>
+                                        <Label
+                                            FontSize="11"
+                                            Text="{Binding Rating, StringFormat='⭐ {0:F1}'}"
+                                            TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout HorizontalOptions="Center" Padding="24" Spacing="12">
+                            <Label FontSize="48" HorizontalOptions="Center" Text="🔍" />
+                            <Label
+                                HorizontalOptions="Center"
+                                Style="{StaticResource BodyText}"
+                                Text="Товары не найдены" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

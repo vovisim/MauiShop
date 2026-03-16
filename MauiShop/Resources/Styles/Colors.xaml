@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="Primary">#6C63FF</Color>
+    <Color x:Key="PrimaryDark">#4B44CC</Color>
+    <Color x:Key="PrimaryLight">#EEF0FF</Color>
+    <Color x:Key="Accent">#FF6584</Color>
+    <Color x:Key="AccentLight">#FFF0F3</Color>
+    <Color x:Key="Success">#43D9AD</Color>
+
+    <Color x:Key="Background">#F8F9FE</Color>
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="SurfaceVariant">#F2F3F8</Color>
+    <Color x:Key="Border">#E8E9F0</Color>
+
+    <Color x:Key="TextPrimary">#1A1B2E</Color>
+    <Color x:Key="TextSecondary">#6B7280</Color>
+    <Color x:Key="TextMuted">#9CA3AF</Color>
+
+    <Color x:Key="TabBarBackground">#FFFFFF</Color>
+    <Color x:Key="TabBarSelected">#6C63FF</Color>
+    <Color x:Key="TabBarUnselected">#9CA3AF</Color>
+
+</ResourceDictionary>
